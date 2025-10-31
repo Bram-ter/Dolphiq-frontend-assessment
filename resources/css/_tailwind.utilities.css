@@ -1,0 +1,11 @@
+@utility container {
+    @apply px-8;
+
+    margin-inline: auto;
+    max-width: 60rem;
+
+    @media (width >= theme(--breakpoint-md)) {
+        @apply px-16;
+    }
+}
+

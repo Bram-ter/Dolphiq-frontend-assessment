@@ -1,0 +1,10 @@
+@theme {
+    --spacing: 0.25rem;
+
+    --font-sans: var(--typography-sans);
+    --font-serif: var(--typography-serif);
+    --font-heading: var(--typography-heading);
+
+    --breakpoint-3xl: 120rem;
+    --breakpoint-4xl: 160rem;
+}

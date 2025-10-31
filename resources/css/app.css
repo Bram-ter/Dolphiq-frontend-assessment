@@ -1,0 +1,163 @@
+@import url("https://fonts.bunny.net/css?family=open-sans:400,400i,500,500i,700,700i|playfair-display:400,400i,500,500i,600,600i,700,700i,800,800i,900,900i");
+
+@import "tailwindcss";
+@import "./_tailwind.config.css";
+@import "./_tailwind.colors.css";
+@import "./_tailwind.utilities.css";
+
+@import "./components/_input.css";
+
+@import "../../vendor/livewire/flux/dist/flux.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@tailwind utilities;
+
+:root {
+    --typography-sans: "Open Sans";
+    --typography-serif: "playfair Display";
+    --typography-heading: "Open Sans";
+
+    --progress-linear: 0;
+
+    --cp-h: 193;
+    --cp-s: 50%;
+    --cp-l: 39%;
+
+    /*Set HSL values for secondary color */
+    --cs-h: 32;
+    --cs-s: 100%;
+    --cs-l: 44%;
+
+}
+
+@theme {
+    --color-accent: var(--color-primary-600);
+    --color-accent-content: var(--color-primary-700);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+    }
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+@layer base {
+    html {
+        @apply antialiased scroll-smooth transition-all duration-700;
+
+        font-size: 16px;
+        overscroll-behavior: contain;
+
+        /* Better scroll physics on supported browsers */
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply text-2xl md:text-3xl lg:text-4xl text-primary-800 font-normal tracking-tight font-serif;
+        @apply text-transparent bg-clip-text bg-gradient-to-r from-primary-900 to-primary-400 font-serif px-2 -mx-2 pb-2;
+    }
+
+    h1 + h2 {
+        @apply text-2xl;
+    }
+
+    body {
+        @apply text-base min-h-dvh relative w-dvw;
+        cursor: default;
+    }
+
+    .grid-gap {
+        @apply gap-x-2 md:gap-x-4 lg:gap-x-8 gap-4 md:gap-8;
+    }
+
+    ::selection {
+        @apply bg-primary-700 text-white;
+    }
+
+    :focus-visible,
+    :focus-within {
+        @apply outline-primary-600;
+    }
+
+    .prose {
+        @apply space-y-[0.5lh];
+
+        ul,
+        ol {
+            @apply space-y-[0.25lh];
+
+            &:where(ul) {
+                @apply list-disc;
+            }
+
+            &:where(ol) {
+                @apply list-decimal;
+            }
+
+            li {
+                @apply ml-8;
+            }
+        }
+    }
+}
+
+@layer components {
+    a {
+        @apply text-primary hover:text-primary-900 transition;
+    }
+
+    footer {
+        a {
+            @apply text-[var(--color-gradient-light)] hover:text-white;
+        }
+    }
+
+    header {
+        a {
+            @apply text-white hover:text-primary-700 font-light text-xl;
+        }
+    }
+
+    hr {
+        @apply border-dotted border-primary-200;
+    }
+
+    .sticky:where([x-ref="sticky"]) {
+        > div {
+            @apply origin-right transition duration-700;
+        }
+    }
+
+    .is-sticky {
+        > div {
+            @apply scale-150;
+        }
+    }
+
+    .text-gradient {
+        @apply text-transparent bg-clip-text bg-gradient-to-br from-primary-900 to-primary-400 pb-2 font-serif;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+
+    /* Force readonly input styling */
+    [data-flux-input][readonly] {
+        background-color: rgb(249 250 251) !important;
+    }
+}
