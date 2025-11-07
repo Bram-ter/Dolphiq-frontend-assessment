@@ -6,6 +6,7 @@ Welcome to the Dolphiq Frontend Assessment! This project is designed to evaluate
 
 - [About This Assessment](#about-this-assessment)
 - [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Installing DDEV](#installing-ddev)
   - [macOS](#macos)
@@ -14,9 +15,8 @@ Welcome to the Dolphiq Frontend Assessment! This project is designed to evaluate
 - [Project Setup](#project-setup)
 - [Running the Application](#running-the-application)
 - [Common Commands](#common-commands)
-- [Testing](#testing)
-- [Code Style](#code-style)
 - [Troubleshooting](#troubleshooting)
+- [Assessment Guidelines](#assessment-guidelines)
 - [Additional Resources](#additional-resources)
 
 ## About This Assessment
@@ -41,20 +41,35 @@ This project uses the following technologies:
 - **[Alpine.js v3](https://alpinejs.dev/)** - Lightweight JavaScript framework
 - **[@alpinejs/focus](https://alpinejs.dev/plugins/focus)** - Focus management utilities
 
-#### Laravel & Livewire
-- **[Livewire v3](https://livewire.laravel.com/docs)** - Full-stack framework for Laravel
-- **[Livewire Volt v1](https://livewire.laravel.com/docs/volt)** - Single-file components for Livewire
-- **[Flux UI v2 (Free)](https://fluxui.dev/)** - Beautiful UI components for Livewire
-
-### Authentication & Testing
-- **[Laravel Fortify](https://laravel.com/docs/12.x/fortify)** - Headless authentication backend
-- **[Pest v4](https://pestphp.com/)** - Elegant PHP testing framework
-
 ### Development Tools
 - **[DDEV](https://ddev.com/)** - Docker-based local development environment
 - **[Vite](https://vite.dev/)** - Next generation frontend tooling
 - **[Laravel Pint](https://laravel.com/docs/12.x/pint)** - Code style fixer
 - **MariaDB 10.11** - Database server
+
+## Project Structure
+
+```
+dolphiq-frontend-assessment/
+├── app/                    # Application code
+│   ├── Http/              # Controllers, middleware
+│   └── Models/            # Eloquent models
+├── bootstrap/             # Framework bootstrap
+├── config/                # Configuration files
+├── database/              # Migrations, seeders, factories
+├── public/                # Public assets (entry point)
+├── resources/             # Views, CSS, JS
+│   ├── css/              # Stylesheets
+│   ├── js/               # JavaScript
+│   └── views/            # Blade templates
+│       └── components/   # Blade components
+├── routes/                # Route definitions
+├── storage/               # Logs, cache, uploads
+├── tests/                 # Automated tests
+│   ├── Feature/          # Feature tests
+│   └── Unit/             # Unit tests
+└── vendor/                # Composer dependencies
+```
 
 ## Prerequisites
 
@@ -359,12 +374,6 @@ ddev poweroff
 # List all available routes
 ddev artisan route:list
 
-# Create a new Livewire component
-ddev artisan make:livewire ComponentName
-
-# Create a new Volt component
-ddev artisan make:volt component-name
-
 # Clear application cache
 ddev artisan cache:clear
 ddev artisan config:clear
@@ -395,73 +404,6 @@ ddev npm run build
 # Update dependencies
 ddev npm update
 ```
-
-## Testing
-
-This project uses Pest for testing. Tests are located in the `tests/` directory.
-
-### Running Tests
-
-```bash
-# Run all tests
-ddev artisan test
-
-# Run specific test file
-ddev artisan test tests/Feature/ExampleTest.php
-
-# Run tests with coverage
-ddev artisan test --coverage
-
-# Run tests matching a filter
-ddev artisan test --filter=testName
-
-# Run tests in parallel
-ddev artisan test --parallel
-```
-
-### Test Structure
-
-- **Unit Tests**: `tests/Unit/` - Test individual classes and methods
-- **Feature Tests**: `tests/Feature/` - Test complete features and user flows
-- **Browser Tests**: `tests/Browser/` - End-to-end browser testing with Pest v4
-
-### Writing Tests
-
-Example Pest test:
-
-```php
-<?php
-
-use App\Models\User;
-
-test('user can view dashboard', function () {
-    $user = User::factory()->create();
-
-    $this->actingAs($user)
-        ->get('/dashboard')
-        ->assertOk()
-        ->assertSee('Dashboard');
-});
-```
-
-## Code Style
-
-This project uses Laravel Pint for code style enforcement.
-
-### Running Pint
-
-```bash
-# Fix code style issues in modified files
-ddev exec vendor/bin/pint --dirty
-
-# Fix code style issues in all files
-ddev exec vendor/bin/pint
-
-# Check code style without fixing
-ddev exec vendor/bin/pint --test
-```
-
-Pint automatically formats your code according to Laravel's coding standards. Always run Pint before committing your changes.
 
 ## Troubleshooting
 
@@ -561,24 +503,30 @@ ddev npm run build
 ddev npm run dev
 ```
 
+## Assessment Guidelines
+
+When working on this assessment:
+
+1. **Follow Best Practices**: Use Tailwind for styling, Alpine for JavaScript interactions, and Laravel for backend
+2. **Responsive Design**: Ensure your work is mobile-friendly
+3. **Accessibility**: Follow web accessibility best practices
+4. **Git Commits**: Make clear, descriptive commit messages
+
+Good luck with your assessment!
+
 ## Additional Resources
 
 ### Documentation
 
 - **Laravel 12**: https://laravel.com/docs/12.x
-- **Livewire 3**: https://livewire.laravel.com/docs
-- **Livewire Volt**: https://livewire.laravel.com/docs/volt
-- **Flux UI**: https://fluxui.dev/
 - **Tailwind CSS v4**: https://tailwindcss.com/docs
 - **Alpine.js**: https://alpinejs.dev/
-- **Pest**: https://pestphp.com/
 - **DDEV**: https://ddev.readthedocs.io/
 
 ### Learning Resources
 
 - **Laravel Bootcamp**: https://bootcamp.laravel.com/
 - **Laracasts**: https://laracasts.com/ (Video tutorials)
-- **Livewire Screencasts**: https://livewire.laravel.com/screencasts
 
 ### Community
 
@@ -594,46 +542,3 @@ If you encounter issues:
 2. Review DDEV documentation: https://ddev.readthedocs.io/
 3. Check Laravel documentation: https://laravel.com/docs
 4. Ask your team lead or mentor
-
-## Project Structure
-
-```
-dolphiq-frontend-assessment/
-├── app/                    # Application code
-│   ├── Http/              # Controllers, middleware
-│   ├── Models/            # Eloquent models
-│   └── Livewire/          # Livewire components (if not using Volt)
-├── bootstrap/             # Framework bootstrap
-├── config/                # Configuration files
-├── database/              # Migrations, seeders, factories
-├── public/                # Public assets (entry point)
-├── resources/             # Views, CSS, JS
-│   ├── css/              # Stylesheets
-│   ├── js/               # JavaScript
-│   └── views/            # Blade templates
-│       ├── components/   # Blade components
-│       ├── flux/         # Flux UI customizations
-│       └── livewire/     # Volt components (if using functional API)
-├── routes/                # Route definitions
-├── storage/               # Logs, cache, uploads
-├── tests/                 # Automated tests
-│   ├── Feature/          # Feature tests
-│   ├── Unit/             # Unit tests
-│   └── Browser/          # Browser tests (Pest v4)
-└── vendor/                # Composer dependencies
-
-```
-
-## Assessment Guidelines
-
-When working on this assessment:
-
-1. **Follow TALL Stack Conventions**: Use Tailwind for styling, Alpine for JavaScript interactions, Laravel for backend, and Livewire/Volt for reactive components
-2. **Write Tests**: Every feature should have corresponding tests
-3. **Code Style**: Run `ddev exec vendor/bin/pint --dirty` before committing
-4. **Use Flux UI**: Leverage Flux UI components when available instead of building from scratch
-5. **Responsive Design**: Ensure your work is mobile-friendly
-6. **Accessibility**: Follow web accessibility best practices
-7. **Git Commits**: Make clear, descriptive commit messages
-
-Good luck with your assessment!
