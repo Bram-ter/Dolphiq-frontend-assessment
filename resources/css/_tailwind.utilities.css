@@ -2,10 +2,35 @@
     @apply px-8;
 
     margin-inline: auto;
-    max-width: 60rem;
+    max-width: 1440px;
 
     @media (width >= theme(--breakpoint-md)) {
         @apply px-16;
     }
 }
+
+.arrow-after {
+  @apply relative after:content-[''] after:inline-block after:w-4 after:h-4 
+         after:bg-contain after:bg-no-repeat after:ml-2;
+  --arrow-url: url('/public/build/images/arrow-right.svg');
+}
+
+.arrow-after::after {
+  background-image: var(--arrow-url);
+  width: .75em;
+  height: .75em;
+}
+
+.arrow-after--orange {
+  --arrow-url: url('/public/build/images/arrow-right-orange.svg');
+}
+
+.arrow-after--black {
+  --arrow-url: url('/public/build/images/arrow-right-black.svg');
+}
+
+.arrow-after--white {
+  --arrow-url: url('/public/build/images/arrow-right-white.svg');
+}
+
 

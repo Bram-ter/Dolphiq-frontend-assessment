@@ -39,7 +39,7 @@
 </head>
 <body class="antialiased flex flex-col min-h-screen">
 
-<x-partials.header class="grow-0"/>
+<x-partials.header class="shadow-md relative z-100 bg-white container"/>
 
 {{ $slot }}
 

@@ -1,4 +1,5 @@
 @import url("https://fonts.bunny.net/css?family=open-sans:400,400i,500,500i,700,700i|playfair-display:400,400i,500,500i,600,600i,700,700i,800,800i,900,900i");
+@import url("https://fonts.bunny.net/css?family=raleway:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i");
 
 @import "tailwindcss";
 @import "./_tailwind.config.css";
@@ -19,9 +20,9 @@
 @tailwind utilities;
 
 :root {
-    --typography-sans: "Open Sans";
-    --typography-serif: "playfair Display";
-    --typography-heading: "Open Sans";
+    --typography-sans: "Raleway";
+    --typography-serif: "Raleway";
+    --typography-heading: "Raleway";
 
     --progress-linear: 0;
 
@@ -67,8 +68,8 @@
     h2,
     h3,
     h4 {
-        @apply text-2xl md:text-3xl lg:text-4xl text-primary-800 font-normal tracking-tight font-serif;
-        @apply text-transparent bg-clip-text bg-gradient-to-r from-primary-900 to-primary-400 font-serif px-2 -mx-2 pb-2;
+        @apply text-2xl md:text-3xl lg:text-4xl text-black font-normal tracking-tight font-serif;
+        @apply bg-clip-text text-black from-primary-900 to-primary-400 font-serif px-2 -mx-2 pb-2;
     }
 
     h1 + h2 {
@@ -78,6 +79,7 @@
     body {
         @apply text-base min-h-dvh relative w-dvw;
         cursor: default;
+        background-color: var(--background-color);
     }
 
     .grid-gap {
